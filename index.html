@@ -3,16 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For My Love ❤️</title>
+  <title>For My Love 💖</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+  <div class="hearts-bg"></div>
+
   <!-- PAGE 1 -->
   <div class="page active" id="page1">
-    <h1>Hey Love 💖</h1>
-    <p>I made something special for you</p>
-    <button onclick="nextPage(2)">Tap with love 💕</button>
+    <div class="emoji">💌</div>
+    <h1>Hey My Love 💖</h1>
+    <p>I made a tiny world just for you 🥺</p>
+    <button class="wiggle" onclick="nextPage(2)">Tap with love 💕</button>
   </div>
 
   <!-- PAGE 2 -->
@@ -23,18 +26,19 @@
       🐱💗🐱
     </div>
 
-    <p class="hint">(Tap the button 😳)</p>
-    <button onclick="nextPage(3)">💋 Kiss 💋</button>
+    <p class="cute-text">I’m waiting 🙈</p>
+    <button class="wiggle" onclick="kiss()">💋 Kiss 💋</button>
   </div>
 
   <!-- PAGE 3 -->
   <div class="page" id="page3">
+    <div class="sparkles">✨✨✨</div>
     <h1 class="newyear">🎆 HAPPY NEW YEAR 🎆</h1>
     <p class="love-text">
-      To the most beautiful person in my life ❤️  
-      I love you endlessly 💞
+      You are my favorite person 💖  
+      I want every year with you I LOVE YOU 🫶
     </p>
-    <div class="hearts">💖 💕 💖 💕</div>
+    <div class="big-hearts">💖 💕 💖 💕</div>
   </div>
 
   <script src="script.js"></script>
