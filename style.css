@@ -6,17 +6,33 @@
 body {
   margin: 0;
   height: 100vh;
-  background: linear-gradient(180deg, #ff9a9e, #fad0c4);
+  background: linear-gradient(180deg, #ffb6c1, #ffd1dc);
   display: flex;
   justify-content: center;
   align-items: center;
   overflow: hidden;
 }
 
+/* Floating hearts background */
+.hearts-bg::before {
+  content: "💖 💕 💗 💓 💞";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  animation: floatBg 12s linear infinite;
+  opacity: 0.2;
+  font-size: 28px;
+}
+
+@keyframes floatBg {
+  from { transform: translateY(100%); }
+  to { transform: translateY(-100%); }
+}
+
 .page {
   display: none;
   text-align: center;
-  padding: 20px;
+  padding: 24px;
   animation: fade 0.8s ease;
 }
 
@@ -24,9 +40,14 @@ body {
   display: block;
 }
 
+.emoji {
+  font-size: 50px;
+  animation: pop 1.2s infinite;
+}
+
 h1 {
   font-size: 32px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 p {
@@ -35,29 +56,40 @@ p {
 }
 
 button {
-  margin-top: 20px;
-  padding: 14px 28px;
+  margin-top: 22px;
+  padding: 14px 30px;
   border: none;
-  border-radius: 30px;
+  border-radius: 999px;
   font-size: 18px;
-  background: #ff4d6d;
+  background: linear-gradient(135deg, #ff4d6d, #ff85a1);
   color: white;
   cursor: pointer;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
 }
 
 button:active {
-  transform: scale(0.95);
+  transform: scale(0.92);
 }
 
+/* Wiggle animation */
+.wiggle {
+  animation: wiggle 2s infinite;
+}
+
+@keyframes wiggle {
+  0%, 90%, 100% { transform: rotate(0); }
+  95% { transform: rotate(-3deg); }
+}
+
+/* Cats */
 .cats {
-  font-size: 60px;
+  font-size: 64px;
   animation: bounce 1s infinite;
 }
 
-.hint {
-  opacity: 0.7;
+.cute-text {
   margin-top: 10px;
+  opacity: 0.8;
 }
 
 .newyear {
@@ -66,24 +98,30 @@ button:active {
 }
 
 .love-text {
-  margin-top: 15px;
+  margin-top: 14px;
   font-size: 18px;
 }
 
-.hearts {
+.big-hearts {
   margin-top: 20px;
-  font-size: 26px;
+  font-size: 30px;
   animation: float 2s infinite;
 }
 
+.sparkles {
+  font-size: 28px;
+  animation: sparkle 1.2s infinite;
+}
+
+/* Animations */
 @keyframes fade {
   from { opacity: 0; transform: scale(0.9); }
   to { opacity: 1; transform: scale(1); }
 }
 
 @keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
 }
 
 @keyframes glow {
@@ -96,4 +134,15 @@ button:active {
   0% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
   100% { transform: translateY(0); }
+}
+
+@keyframes pop {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+@keyframes sparkle {
+  0% { opacity: 0.4; }
+  50% { opacity: 1; }
+  100% { opacity: 0.4; }
 }
